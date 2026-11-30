@@ -50,3 +50,9 @@ def card_shuffle(Deck, Player):
             random_card = random.randrange(len(Deck.round_cards))
             card = Deck.round_cards.pop(random_card)
             Player.player_cards.append(card)
+
+def card_show():
+    pass
+
+def card_check(caller, Player):
+    pass
