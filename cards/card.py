@@ -6,9 +6,9 @@ class GameCard():
 
 class Deck:
     def __init__(self):
-        self.round_cards = None
-        self.turn_cards = None
-        self.table_card = None
+        self.round_cards = []
+        self.turn_cards = []
+        self.table_card = GameCard("King")
         
     def card_check(self, caller, player):
             """
@@ -65,9 +65,6 @@ def card_shuffle(Deck, Player):
             card = Deck.round_cards.pop(random_card)
             Player.player_cards.append(card)
     
-      
-        
-
 def card_show():
     pass
 
