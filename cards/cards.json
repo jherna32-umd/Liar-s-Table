@@ -1,0 +1,14 @@
+{
+    "small_deck": {
+        "King": 3,
+        "Queen": 3,
+        "Ace": 3,
+        "Jack": 1
+    },
+    "large_deck": {
+        "King": 4,
+        "Queen": 4,
+        "Ace": 4,
+        "Jack": 2
+    }
+}

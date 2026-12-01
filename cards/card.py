@@ -9,6 +9,20 @@ class Deck:
         self.round_cards = None
         self.turn_cards = None
         self.table_card = None
+        
+    def card_check(self, caller, player):
+            """
+            Checks whether the cards placed on the table are valid
+            and returns the player who should receive punishment/
+            
+            Author: Vihaan Choudhary
+            """
+            
+            for card in self.turn_cards:
+                if card.face_value != self.table_card.face_value and card.face_value != "Jack":
+                    return player
+                
+            return caller
 
     def table_card_select(self):
         cards = ["King", "Queen", "Ace"]
@@ -50,9 +64,10 @@ def card_shuffle(Deck, Player):
             random_card = random.randrange(len(Deck.round_cards))
             card = Deck.round_cards.pop(random_card)
             Player.player_cards.append(card)
+    
+      
+        
 
 def card_show():
     pass
 
-def card_check(caller, Player):
-    pass
