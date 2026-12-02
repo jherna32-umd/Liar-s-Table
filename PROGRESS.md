@@ -10,5 +10,6 @@ Implemented the bluff detection functionality of card_check() in the Deck class.
 Used with statements and JSON file handling(two required techniques).
 Tested the 10 card deck and 3 bluff detection scenarious, inclduing Jack wildcards.
 Remaining work:
-add the punishnment systen to card_check()
+Added punishment system in players.py and added it to the card_check function in card.py. Also added lose method to player that works to complete punishment function. 
+Caden Wells
 add the card dealing system
