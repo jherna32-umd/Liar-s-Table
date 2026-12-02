@@ -1,8 +1,11 @@
 12/01/26 
-i worked on the place_cards() function in players.py. this function removes 
-the cards a player chooses to play from their hands. I also tested it to nmake sure 
-it was correct and it worked. I also work on the callout() function and made sure 
-the cards a player puts dowm are added to the table. Hopefully it works guys!
+
+Currently, the code can build the card pool for a round in-game, select a table card, deal a hand to the user, and format placed cards. Other methods have yet to be completed in other files and the game cannot be played yet.
+
+In the card.py file, the card_shuffle method in the Deck class is a current example of game logic that works as it deals a hand to the user.
+
+However, like said previously, the game cannot be demonstrated because no file calls any command at the moment. The main.py file just has methods defined.
+
 Vihaan Choudhary
 Created cards.json to externally store card value and quantities for both kinds of decks.
 Implemented create_cards() in data.py to load JSON data, validate card quantities, and create GameCard objects.
@@ -12,3 +15,18 @@ Tested the 10 card deck and 3 bluff detection scenarious, inclduing Jack wildcar
 Remaining work:
 add the punishnment systen to card_check()
 add the card dealing system
+
+Juan Hernandez-Diaz
+Finished most of the card.py file (excluding card_check method), which handles different cards and decks and actions that use those cards and decks.
+Created the Player class and Computer subclass in players.py (only established their __init__ methods).
+Created main.py and established the game_start_info and round_turn methods.
+Created gamehandle.py, unfinished.
+Next tasks:
+Work on methods in gamehandle.py
+
+Priorities
+1. Finish methods in main.py to make the game playable.
+2. Complete methods in gamehandle.py.
+3. Finish the Computer class in players.py, focusing primarily on the decide_move method and the computer's risk algorithm.
+
+Currently, our group does not have a blocker.
