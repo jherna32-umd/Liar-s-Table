@@ -24,7 +24,7 @@ class Deck:
                 
             return caller
 
-    def card_shuffle(self, player):
+    def deal(self, player):
         card_count = len(self.round_cards)
         count = 0
         if card_count == 10:
