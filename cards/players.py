@@ -14,8 +14,15 @@ class Player:
     def callout(self, Player):
         print("You called out the opponent for lying!")
 
-    def round_turn(self):
-        pass
+    def round_turn(self, turn):
+        print("It is your turn!")
+        # WIP
+        if turn == 1:
+            choice = input("Which card would you like to place?")
+        else:
+            choice = input("Will you place a card (1) or callout the computer (2)?")
+
+
 
     def lose(self):
         """Eliminate the player from the game."""
