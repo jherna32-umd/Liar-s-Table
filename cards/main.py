@@ -12,7 +12,7 @@ def game_intro():
     input("")
     print(
         "In every round of Liar’s Table, a specific card is chosen for" + 
-          "players to put down.\n(*)"
+          " players to put down.\n(*)"
     )
     input("")
     print(
@@ -23,13 +23,13 @@ def game_intro():
     print(
         "In this version, there are two players: you and a computer" +
         " opponent. The goal of the player is to be the last" +
-        " one standing and not be eliminated.\n(*)"
+        " one standing\nand not be eliminated.\n(*)"
     )
     input("")
     print(
         "These are the rules of Liar's Table. Your opponent will be a" +
         " computer opponent. The computer has its own" +
-        " decision algorithm that helps it make moves.\n(*)"
+        " decision algorithm\nthat helps it make moves.\n(*)"
     )
     input("")
     print("When you are ready, press Enter to start the game.\n(*)")
@@ -40,12 +40,15 @@ def game_start_info(
     ):
     table = f"Table card: {table_card.face_value}"
     selection = f"Amount of Total Cards: {len(deck.round_cards) * 2}"
+    
     hand = []
     for card in card_hand:
         hand.append(card.face_value)
+        
     player_hand = f"Your hand: {hand}"
     starter = f"Starting Player: {player_starting}"
     result = table + "\n" + selection + "\n" + player_hand + "\n" + starter
+    
     print(result)
 
 def round_turn(Player, table_card, card_hand, computer_card_amount):
@@ -54,6 +57,7 @@ def round_turn(Player, table_card, card_hand, computer_card_amount):
     hand = f"Your hand: {card_hand}"
     comp_cards = f"Computer's cards: {computer_card_amount}"
     result = player_turn + "\n" + table + "\n" + hand + "\n" + comp_cards
+    
     print(result)
     
 def round_callout():
@@ -67,15 +71,22 @@ def game_end():
 
 def main():
     game_intro()
+    
     user = players.Player()
     computer = players.Computer()
     deck = gh.round_start()
+    
     player_start_num = random.randint(1,2)
     if player_start_num == 1:
         starting_player = "You"
     else:
         starting_player = "Computer"
+        
     game_start_info(deck.table_card, deck, deck.deal(user), starting_player)
+    
+    turn = 1
+    if starting_player == "You":
+        user.round_turn(turn)
 
 if __name__ == "__main__":
     main()

@@ -19,7 +19,10 @@ class Deck:
             """
             
             for card in self.turn_cards:
-                if card.face_value != self.table_card.face_value and card.face_value != "Jack":
+                if (
+                    card.face_value != self.table_card.face_value and 
+                    card.face_value != "Jack"
+                ):
                     return player
                 
             return caller
@@ -75,10 +78,15 @@ class Deck:
         choice = random.randint(3, 4)
         card_dict = {"King": 0, "Queen": 0, "Ace": 0, "Jack": 0}
         if choice == 3:
-            self.round_cards = ["King", "King", "King", "Queen", "Queen", "Queen", "Ace", "Ace", "Ace", "Jack"]
+            self.round_cards = [
+                "King", "King", "King", "Queen", "Queen", "Queen", "Ace", 
+                "Ace", "Ace", "Jack"
+            ]
         else:
-            self.round_cards = ["King", "King", "King", "King", "Queen", "Queen", "Queen", "Queen", "Ace", "Ace", "Ace", "Ace", 
-                            "Jack", "Jack"]
+            self.round_cards = [
+                "King", "King", "King", "King", "Queen", "Queen", "Queen", 
+                "Queen", "Ace", "Ace", "Ace", "Ace", "Jack", "Jack"
+            ]
             
         for card in self.round_cards:
             if card == "King":

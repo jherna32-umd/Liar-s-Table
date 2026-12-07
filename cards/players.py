@@ -8,6 +8,8 @@ class Player:
         
     def place_cards_prompt(self):
         # WIP
+        # Currently, broken code as it likes to print "Invalid <X>"
+        # over and over again.
         card_text = []
         for card in self.player_cards:
                 card_text.append(card.face_value)
@@ -23,7 +25,7 @@ class Player:
             if choice == "y":
                 self.place_cards_prompt()
             elif choice == "n":
-                break
+                break # Current bug with having to input "n" twice.
             print("Invalid choice.")
         
     def place_cards(self, card_select):
