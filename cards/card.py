@@ -39,6 +39,7 @@ class Deck:
                 random_card = random.randrange(len(self.round_cards))
                 card = self.round_cards.pop(random_card)
                 player.player_cards.append(card)
+        return player.player_cards
 
     def card_show(self):
         cards = {"King": 0, "Queen": 0, "Ace": 0, "Jack": 0}

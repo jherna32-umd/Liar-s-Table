@@ -2,6 +2,8 @@ import json
 import random
 from card import GameCard, Deck
 
+# IN ORDER TO RUN THIS COMMAND WITH THE card.json FILE, YOU MUST DO CD INTO THE CARDS FOLDER IN A PYTHON
+# FILE OR ELSE THE GAME WILL FAIL TO RUN.
 def create_cards(filename):
     """
     Reads card data from a JSON file, validates the card values, 
