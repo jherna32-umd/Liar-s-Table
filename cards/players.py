@@ -6,9 +6,29 @@ class Player:
         self.number_choice = None
         self.choice_list = [1, 2, 3, 4]
         
-    def place_cards(self, cards):
-        for card in cards: 
-            if card in self.player_cards: 
+    def place_cards_prompt(self):
+        # WIP
+        card_text = []
+        for card in self.player_cards:
+                card_text.append(card.face_value)
+        while self.player_cards != []:
+            choice = input("Which card would you like to place? ")
+            if choice in card_text:
+                self.place_cards(choice)
+                break
+            print("Invalid card.")
+        while len(self.player_cards) > 1:
+            choice = input("Would you like to select another card? (y/n) ")
+            choice = choice.lower()
+            if choice == "y":
+                self.place_cards_prompt()
+            elif choice == "n":
+                break
+            print("Invalid choice.")
+        
+    def place_cards(self, card_select):
+        for card in self.player_cards: 
+            if card_select == card.face_value: 
                 self.player_cards.remove(card)
     
     def callout(self, Player):
@@ -18,11 +38,20 @@ class Player:
         print("It is your turn!")
         # WIP
         if turn == 1:
-            choice = input("Which card would you like to place?")
+            self.place_cards_prompt()
         else:
-            choice = input("Will you place a card (1) or callout the computer (2)?")
-
-
+            while True:
+                choice = input(
+                    "Will you place a card (1) or callout" +
+                               " the computer (2)? "
+                    )
+                if choice == "1" or choice == "2":
+                    break
+                print("Invalid choice.")
+            if choice == "1":
+                self.place_cards_prompt()
+            elif choice == "2":
+                self.callout(Computer)
 
     def lose(self):
         """Eliminate the player from the game."""
