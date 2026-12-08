@@ -7,7 +7,7 @@ def game_intro():
     print("Welcome to Liar's Table!")
     print(
         "Before we start, you should first know the rules.\nWhen you see" +
-          "(*), press Enter to continue.\n(*)"
+          " (*), press Enter to continue.\n(*)"
     )
     input("")
     print(
