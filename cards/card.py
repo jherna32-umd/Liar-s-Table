@@ -74,28 +74,3 @@ class Deck:
         cards = ["King", "Queen", "Ace"]
         self.table_card = GameCard(random.choice(cards))
         
-    def card_selection(self):
-        choice = random.randint(3, 4)
-        card_dict = {"King": 0, "Queen": 0, "Ace": 0, "Jack": 0}
-        if choice == 3:
-            self.round_cards = [
-                "King", "King", "King", "Queen", "Queen", "Queen", "Ace", 
-                "Ace", "Ace", "Jack"
-            ]
-        else:
-            self.round_cards = [
-                "King", "King", "King", "King", "Queen", "Queen", "Queen", 
-                "Queen", "Ace", "Ace", "Ace", "Ace", "Jack", "Jack"
-            ]
-            
-        for card in self.round_cards:
-            if card == "King":
-                card_dict["King"] += 1
-            elif card == "Queen":
-                card_dict["Queen"] += 1
-            elif card == "Ace":
-                card_dict["Ace"] += 1
-            elif card == "Jack":
-                card_dict["Jack"] += 1
-
-        return card_dict
