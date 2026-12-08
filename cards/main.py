@@ -86,7 +86,7 @@ def main():
     
     turn = 1
     if starting_player == "You":
-        user.round_turn(turn)
+        user.round_turn(turn, deck)
 
 if __name__ == "__main__":
     main()

@@ -6,41 +6,42 @@ class Player:
         self.number_choice = None
         self.choice_list = [1, 2, 3, 4]
         
-    def place_cards_prompt(self):
-        # WIP
-        # Currently, broken code as it likes to print "Invalid <X>"
-        # over and over again.
+    def place_cards_prompt(self, deck):
         card_text = []
         for card in self.player_cards:
                 card_text.append(card.face_value)
         while self.player_cards != []:
             choice = input("Which card would you like to place? ")
             if choice in card_text:
-                self.place_cards(choice)
+                self.place_cards(choice, deck)
                 break
             print("Invalid card.")
-        while len(self.player_cards) > 1:
+        while len(self.player_cards) > 0:
             choice = input("Would you like to select another card? (y/n) ")
             choice = choice.lower()
             if choice == "y":
-                self.place_cards_prompt()
+                self.place_cards_prompt(deck)
+                return
             elif choice == "n":
-                break # Current bug with having to input "n" twice.
+                break
             print("Invalid choice.")
         
-    def place_cards(self, card_select):
+    def place_cards(self, card_select, deck):
         for card in self.player_cards: 
             if card_select == card.face_value: 
                 self.player_cards.remove(card)
+                turn_card = card
+                deck.turn_cards.append(turn_card)
+                return
     
     def callout(self, Player):
         print("You called out the opponent for lying!")
 
-    def round_turn(self, turn):
+    def round_turn(self, turn, deck):
         print("It is your turn!")
         # WIP
         if turn == 1:
-            self.place_cards_prompt()
+            self.place_cards_prompt(deck)
         else:
             while True:
                 choice = input(
@@ -51,7 +52,7 @@ class Player:
                     break
                 print("Invalid choice.")
             if choice == "1":
-                self.place_cards_prompt()
+                self.place_cards_prompt(deck)
             elif choice == "2":
                 self.callout(Computer)
 
