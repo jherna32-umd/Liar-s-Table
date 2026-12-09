@@ -28,6 +28,18 @@ class Deck:
             return caller
 
     def deal(self, player):
+        """ This method adds cards to a Player's round_cards attribute, which
+        changes depending on the amount of total cards in a round.
+        
+        Args:
+        - player: A Player object.
+        
+        Returns:
+        - The player's round_cards attribute.
+        
+        Author: Juan Hernandez-Diaz
+        """
+        
         card_count = len(self.round_cards)
         count = 0
         if card_count == 10:
@@ -71,6 +83,16 @@ class Deck:
         return result
 
     def table_card_select(self):
+        """ This method randomly selects a card to be the table_card attribute
+        in a game. All cards except the Jack card can be table cards.
+        
+        Args: None
+        Behavior: Sets the table_card attribute of the Deck class from a random
+        choice of the cards list.
+        
+        Author: Juan Hernandez-Diaz
+        """
+        
         cards = ["King", "Queen", "Ace"]
         self.table_card = GameCard(random.choice(cards))
         

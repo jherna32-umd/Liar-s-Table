@@ -4,6 +4,16 @@ import random
 import gamehandle as gh
 
 def game_intro():
+    """ This method is used to present the rules of Liar's Table to the user.
+    
+    Args: None
+    Behavior: Prints out multiple lines explaining how the game works. It
+    also accepts user input of the Enter button so the player can read along
+    line by line.
+    
+    Author: Juan Hernandez-Diaz
+    """
+    
     print("Welcome to Liar's Table!")
     print(
         "Before we start, you should first know the rules.\nWhen you see" +
@@ -38,6 +48,24 @@ def game_intro():
 def game_start_info(
     table_card: GameCard, deck: Deck, card_hand, player_starting
     ):
+    """ This method gives the user information about the game when they start
+    playing. This information consists of the table card, the amount of total
+    cards that can be played in a round, the cards in the user's hand, and
+    the plyaer who gets to start the game.
+    
+    Args:
+    - table_card: A GameCard object whose face_value attribute it used to set
+      the type of card allowed to be played.
+    - deck: A Deck object that is used in printing out the amount of cards in
+      the initial round.
+    - card_hand: A list of GameCard objects whose face_value attributes
+      are used to give info about the user's hand.
+    - player_starting: A string value, telling the user if it is their turn or
+      the computer opponent's turn at the initial start of the game.
+    
+    Author: Juan Hernandez-Diaz
+    """
+    
     table = f"Table card: {table_card.face_value}"
     selection = f"Amount of Total Cards: {len(deck.round_cards) * 2}"
     
@@ -70,6 +98,15 @@ def game_end():
     pass
 
 def main():
+    """ This method creates the interface for the game.
+    
+    Args: None
+    Behavior:
+    - Creation of multiple variables and calling methods from imported files.
+    
+    Author: Juan Hernandez-Diaz
+    """
+    
     game_intro()
     
     user = players.Player()
