@@ -21,25 +21,32 @@ def game_intro():
     )
     input("")
     print(
-        "In every round of Liar’s Table, a specific card is chosen for" + 
-          " players to put down.\n(*)"
+        "You and a computer opponent take turns placing down cards. The goal" +
+        " is to be the last player standing.\n(*)"
     )
     input("")
     print(
-        "The players can decide to place down" +
-        " cards of that type or other types of cards that do not match.\n(*)"
+        "In each round, a table card is chosen and players can place 1 or" +
+        " more cards. The cards can either match the table card or not.\n" +
+        "The table card can be a King, Queen, or Ace.\n(*)"
     )
     input("")
     print(
-        "In this version, there are two players: you and a computer" +
-        " opponent. The goal of the player is to be the last" +
-        " one standing\nand not be eliminated.\n(*)"
+        "Jacks can never be the table card, but they can count as matching" +
+        " them, so they are safe to place.\n(*)"
     )
     input("")
     print(
-        "These are the rules of Liar's Table. Your opponent will be a" +
-        " computer opponent. The computer has its own" +
-        " decision algorithm\nthat helps it make moves.\n(*)"
+        "After a player has placed down a card, the other player can call" +
+        " them out. If the player being called out did not place down a card" +
+        " that matched or that isn't a Jack, they get punished.\n" +
+        "If the cards are right, however, then the player who called out"+
+        " gets punished.\n(*)"
+    )
+    input("")
+    print(
+        "The computer has its own decision algorithm that helps it make" +
+        " moves.\n(*)"
     )
     input("")
     print("When you are ready, press Enter to start the game.\n(*)")
