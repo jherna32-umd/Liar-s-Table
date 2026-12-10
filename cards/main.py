@@ -39,7 +39,7 @@ def game_intro():
     print(
         "After a player has placed down a card, the other player can call" +
         " them out. If the player being called out did not place down a card" +
-        " that matched or that isn't a Jack, they get punished.\n" +
+        "\nthat matched or that isn't a Jack, they get punished.\n" +
         "If the cards are right, however, then the player who called out"+
         " gets punished.\n(*)"
     )
