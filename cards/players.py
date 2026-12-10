@@ -5,6 +5,7 @@ class Player:
         self.player_cards = []
         self.number_choice = None
         self.choice_list = [1, 2, 3, 4]
+        self.eliminated = False
         
     def place_cards_prompt(self, deck):
         card_text = []
@@ -34,7 +35,7 @@ class Player:
                 deck.turn_cards.append(turn_card)
                 return
     
-    def callout(self, Player):
+    def callout(self):
         print("You called out the opponent for lying!")
 
     def round_turn(self, turn, deck):
@@ -65,9 +66,38 @@ class Computer(Player):
     def __init__(self):
         super().__init__()
     
-    def decide_move(self, player_cards, table_card, risk,
-                    choice_list, turn_cards_count):
+    def decide_move(
+            self , player_cards, table_card, risk,
+            choice_list, turn_cards_count
+                ):
         pass
+
+    # ALL OF THE BELOW IS WIP
+    def callout(self# , Player
+                ):
+        print("The computer has called you out for lying!")
+
+    def round_turn(self, turn, deck):
+        value = random.randint(1, 2)
+        print("It is your opponent's turn!")
+        # WIP
+        if turn == 1:
+            self.place_cards(deck)
+        else:
+            if value == 1:
+                self.place_cards(deck)
+            elif value == 2:
+                self.callout()
+
+    def place_cards(self, deck):
+        card_place = self.player_cards[0]
+        for card in self.player_cards: 
+            if card_place.face_value == card.face_value: 
+                self.player_cards.remove(card)
+                turn_card = card
+                deck.turn_cards.append(turn_card)
+                print("The computer placed down a card!")
+                return
 
 def punishment(player):
     """

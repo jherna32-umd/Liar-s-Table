@@ -127,10 +127,13 @@ def main():
         starting_player = "Computer"
         
     game_start_info(deck.table_card, deck, deck.deal(user), starting_player)
-    
+    deck.deal(computer)
+
     turn = 1
     if starting_player == "You":
         user.round_turn(turn, deck)
+    else:
+        computer.round_turn(turn, deck)
 
 if __name__ == "__main__":
     main()
