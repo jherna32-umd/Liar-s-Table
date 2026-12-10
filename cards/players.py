@@ -1,4 +1,6 @@
 import random
+from card import Deck
+import sys
 
 class Player:
     def __init__(self):
@@ -36,7 +38,8 @@ class Player:
                 return
     
     def callout(self):
-        print("You called out the opponent for lying!")
+        print("You called out the opponent!")
+        sys.exit()
 
     def round_turn(self, turn, deck):
         print("It is your turn!")
@@ -55,7 +58,7 @@ class Player:
             if choice == "1":
                 self.place_cards_prompt(deck)
             elif choice == "2":
-                self.callout(Computer)
+                self.callout()
 
     def lose(self):
         """Eliminate the player from the game."""
@@ -72,10 +75,11 @@ class Computer(Player):
                 ):
         pass
 
-    # ALL OF THE BELOW IS WIP
+    # ALL OF THE BELOW IS WIP. THIS IS ALL DUMMY CODE FOR DEMONSTRATION.
     def callout(self# , Player
                 ):
-        print("The computer has called you out for lying!")
+        print("The computer has called you out!")
+        sys.exit()
 
     def round_turn(self, turn, deck):
         value = random.randint(1, 2)

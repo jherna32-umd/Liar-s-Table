@@ -118,22 +118,38 @@ def main():
     
     user = players.Player()
     computer = players.Computer()
-    deck = gh.round_start()
-    
-    player_start_num = random.randint(1,2)
-    if player_start_num == 1:
-        starting_player = "You"
-    else:
-        starting_player = "Computer"
-        
-    game_start_info(deck.table_card, deck, deck.deal(user), starting_player)
-    deck.deal(computer)
+    middle = None
 
-    turn = 1
-    if starting_player == "You":
-        user.round_turn(turn, deck)
-    else:
-        computer.round_turn(turn, deck)
+    round_count = 1
+    
+    while user.eliminated != True or computer.eliminated != True:
+        player_start_num = random.randint(1,2)
+        if player_start_num == 1:
+            starting_player = user
+            other = computer
+        else:
+            starting_player = computer
+            other = user
+        if starting_player == user:
+            player = "You"
+        else:
+            player = "Computer"
+        user.player_cards = []
+        computer.player_cards = []    
+        deck = gh.round_start()
+        game_start_info(deck.table_card, deck, deck.deal(user), player)
+        deck.deal(computer)
+        turn = 1
+        while True:
+            if starting_player == user:
+                user.round_turn(turn, deck)
+            else:
+                computer.round_turn(turn, deck)
+            middle = starting_player
+            starting_player = other
+            other = middle
+            turn += 1
+        round_count += 1
 
 if __name__ == "__main__":
     main()
