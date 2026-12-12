@@ -12,7 +12,7 @@ class Player:
     def place_cards_prompt(self, deck):
         card_text = []
         for card in self.player_cards:
-                card_text.append(card.face_value)
+                card_text.append(str(card))
         while self.player_cards != []:
             choice = input("Which card would you like to place? ")
             if choice in card_text:

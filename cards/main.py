@@ -64,9 +64,11 @@ def game_start_info(
     - table_card: A GameCard object whose face_value attribute it used to set
       the type of card allowed to be played.
     - deck: A Deck object that is used in printing out the amount of cards in
-      the initial round.
+      the initial round. The attribute is given from the __str__ method
+      in the GameCard class.
     - card_hand: A list of GameCard objects whose face_value attributes
-      are used to give info about the user's hand.
+      are used to give info about the user's hand. The attribute is given
+      from the __str__ method in the GameCard class.
     - player_starting: A string value, telling the user if it is their turn or
       the computer opponent's turn at the initial start of the game.
     
@@ -78,10 +80,10 @@ def game_start_info(
     
     hand = []
     for card in card_hand:
-        hand.append(card.face_value)
+        hand.append(str(card))
         
     player_hand = f"Your hand: {hand}"
-    starter = f"Starting Player: {player_starting}"
+    starter = f"Starting Player: {player_starting}\n"
     result = table + "\n" + selection + "\n" + player_hand + "\n" + starter
     
     print(result)

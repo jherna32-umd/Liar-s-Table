@@ -4,11 +4,18 @@ class GameCard():
     def __init__(self, card):
         self.face_value = card
 
+    def __str__(self):
+        return self.face_value
+    
 class Deck:
     def __init__(self):
         self.round_cards = []
         self.turn_cards = []
         self.table_card = GameCard("King")
+
+    @property
+    def card_count(self):
+        return len(self.turn_cards)
         
     def card_check(self, caller, player):
             """
