@@ -124,15 +124,15 @@ def main():
 
     round_count = 1
     
-    while user.eliminated != True or computer.eliminated != True:
+    while user.eliminated != True and computer.eliminated != True:
         player_start_num = random.randint(1,2)
         if player_start_num == 1:
-            starting_player = user
+            current_player = user
             other = computer
         else:
-            starting_player = computer
+            current_player = computer
             other = user
-        if starting_player == user:
+        if current_player == user:
             player = "You"
         else:
             player = "Computer"
@@ -143,14 +143,20 @@ def main():
         deck.deal(computer)
         turn = 1
         while True:
-            if starting_player == user:
-                user.round_turn(turn, deck)
+            if current_player == user:
+                result = user.round_turn(turn, deck)
             else:
-                computer.round_turn(turn, deck)
-            middle = starting_player
-            starting_player = other
+                result = computer.round_turn(turn, deck)
+            middle = current_player
+            current_player = other
             other = middle
             turn += 1
+            print(result)
+            if result == "callout":
+                deck.card_show()
+                result = deck.card_check(other, current_player)
+                players.punishment(result)
+                break
         round_count += 1
 
 if __name__ == "__main__":

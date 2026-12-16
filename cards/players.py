@@ -1,6 +1,5 @@
 import random
 from card import Deck
-import sys
 
 class Player:
     def __init__(self):
@@ -35,17 +34,19 @@ class Player:
                 self.player_cards.remove(card)
                 turn_card = card
                 deck.turn_cards.append(turn_card)
-                return
+                return "place"
     
     def callout(self):
         print("You called out the opponent!")
-        sys.exit()
+        return "callout"
 
     def round_turn(self, turn, deck):
         print("It is your turn!")
         # WIP
         if turn == 1:
+            deck.turn_cards = []
             self.place_cards_prompt(deck)
+            return "place"
         else:
             while True:
                 choice = input(
@@ -56,9 +57,11 @@ class Player:
                     break
                 print("Invalid choice.")
             if choice == "1":
+                deck.turn_cards = []
                 self.place_cards_prompt(deck)
+                return "place"
             elif choice == "2":
-                self.callout()
+                return self.callout()
 
     def lose(self):
         """Eliminate the player from the game."""
@@ -79,19 +82,20 @@ class Computer(Player):
     def callout(self# , Player
                 ):
         print("The computer has called you out!")
-        sys.exit()
+        return "callout"
 
     def round_turn(self, turn, deck):
         value = random.randint(1, 2)
         print("It is your opponent's turn!")
         # WIP
         if turn == 1:
-            self.place_cards(deck)
+            return self.place_cards(deck)
         else:
             if value == 1:
-                self.place_cards(deck)
+                deck.turn_cards = []
+                return self.place_cards(deck)
             elif value == 2:
-                self.callout()
+                return self.callout()
 
     def place_cards(self, deck):
         card_place = self.player_cards[0]
@@ -101,7 +105,12 @@ class Computer(Player):
                 turn_card = card
                 deck.turn_cards.append(turn_card)
                 print("The computer placed down a card!")
-                return
+                return "place"
+
+    def lose(self):
+        """Eliminate the computer from the game."""
+        self.eliminated = True
+        print("The computer has been eliminated!\nYou win!")
 
 def punishment(player):
     """
@@ -130,13 +139,17 @@ def punishment(player):
         player.number_choice = choice
 
     wheel_result = random.choice(player.choice_list)
-
+    if isinstance(player, Computer):
+        print(f"The computer chose {player.number_choice}.")
     print("The wheel landed on:", wheel_result)
 
     if wheel_result == player.number_choice:
         player.lose()
     else:
-        print("You survived!")
+        if isinstance(player, Computer):
+            print("The computer survived!")
+        else:
+            print("You survived!\n")
         player.choice_list.remove(wheel_result)
 
     player.number_choice = None
