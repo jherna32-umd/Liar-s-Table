@@ -11,7 +11,7 @@ class Player:
     def place_cards_prompt(self, deck):
         card_text = []
         for card in self.player_cards:
-                card_text.append(str(card))
+                card_text.append(card.face_value)
         while self.player_cards != []:
             choice = input("Which card would you like to place? ")
             if choice in card_text:
@@ -98,7 +98,7 @@ class Computer(Player):
                 return self.callout()
 
     def place_cards(self, deck):
-        card_place = self.player_cards[0]
+        card_place = random.choice(self.player_cards)
         for card in self.player_cards: 
             if card_place.face_value == card.face_value: 
                 self.player_cards.remove(card)
@@ -118,6 +118,8 @@ def punishment(player):
     The player chooses a number from their remaining choices.
     If the wheel lands on their chosen number, they lose &
     if only one number remains, they automatically lose.
+
+    Author: Caden Wells
     """
 
     if len(player.choice_list) == 1:
