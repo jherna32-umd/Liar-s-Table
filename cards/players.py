@@ -122,10 +122,37 @@ class Computer(Player):
         super().__init__()
     
     def decide_move(
-            self , player_cards, table_card, risk,
+            self, player_cards, table_card, risk,
             choice_list, turn_cards_count
-                ):
-        pass
+            ):
+        matching_cards = 0
+
+        for card in player_cards:
+            if card.face_value == table_card.face_value:
+                matching_cards += 1
+            elif card.face_value == "Jack":
+                matching_cards += 1
+
+        if turn_cards_count == 0:
+            return "place"
+
+        if len(choice_list) == 1:
+            return "place"
+
+        callout_chance = risk * 10
+
+        if matching_cards == 0:
+            callout_chance += 20
+
+        if len(choice_list) <= 2:
+            callout_chance -= 20
+
+        decision = random.randint(1, 100)
+
+        if decision <= callout_chance:
+            return "callout"
+
+        return "place"
 
     # ALL OF THE BELOW IS WIP. THIS IS ALL DUMMY CODE FOR DEMONSTRATION.
     def callout(self# , Player
@@ -134,17 +161,28 @@ class Computer(Player):
         return "callout"
 
     def round_turn(self, turn, deck):
-        value = random.randint(1, 2)
         print("It is your opponent's turn!")
-        # WIP
+
         if turn == 1:
+            deck.turn_cards = []
             return self.place_cards(deck)
+        risk = 5  # Default risk level (1–10)
+
+        decision = self.decide_move(
+            self.player_cards,
+            deck.table_card,
+            risk,
+            self.choice_list,
+            deck.card_count
+        )
+
+        if decision == "callout":
+            return self.callout()
+
         else:
-            if value == 1:
-                deck.turn_cards = []
-                return self.place_cards(deck)
-            elif value == 2:
-                return self.callout()
+            deck.turn_cards = []
+            return self.place_cards(deck)
+
 
     def place_cards(self, deck):
         card_place = random.choice(self.player_cards)
