@@ -44,14 +44,14 @@ class Deck:
         return caller
 
     def deal(self, player):
-        """ This method adds cards to a Player's round_cards attribute, which
+        """ This method adds cards to a Player's player_cards attribute, which
         changes depending on the amount of total cards in a round.
         
         Args:
         - player: A Player object.
         
         Returns:
-        - The player's round_cards attribute.
+        - The player's player_cards attribute.
         
         Author: Juan Hernandez-Diaz
         """
