@@ -1,3 +1,3 @@
 student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
-B21-2,Darwin Garcia Diaz,cards/players.py,Player.place_cards,1,,no,7940947ce2781412627214e2f5606ab4f13057f2,individual,Removes selected cards from the player hand
-B21-2,Darwin Garcia Diaz,cards/players.py,Player.callout,2,,no,7940947ce2781412627214e2f5606ab4f13057f2,individual,Allows the player to call out the opponent 
+B21-2,Darwin Garcia Diaz,cards/players.py,Player.place_cards,1,8,no,7940947ce2781412627214e2f5606ab4f13057f2;98df44832a2d5ab1e11d6c0a669b7a3961b49bd0,individual,Uses a list comprehension to select and place cards
+B21-2,Darwin Garcia Diaz,cards/players.py,Player.callout,2,,no,7940947ce2781412627214e2f5606ab4f13057f2,individual,Allows the player to call out the opponent
