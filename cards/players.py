@@ -33,6 +33,14 @@ class Player:
         Removes a selected card from the player's hand
         and places it on the table.
 
+        Args:
+            card_select: Name of the selected card.
+            deck: The current Deck object.
+
+        Returns:
+            "place" if successful, otherwise None.
+
+        Author: Darwin Garcia Diaz
         Technique: 8 - List comprehension.
         """
         matching_cards = [
@@ -44,11 +52,38 @@ class Player:
             card = matching_cards[0]
             self.player_cards.remove(card)
             deck.turn_cards.append(card)
+
+            print(f"\nYou placed a {card.face_value}.")
+            print(f"Cards remaining: {len(self.player_cards)}")
+
             return "place"
+
+        return None
     
     def callout(self):
-        print("You called out the opponent!")
-        return "callout"
+        """
+        Confirms the player's decision to call out
+        the opponent and validates their input.
+
+        Returns:
+            "callout" if confirmed or "cancel" if declined.
+
+        Author: Darwin Garcia Diaz
+        """
+        print("\n--- Callout ---")
+        print("An incorrect callout results in punishment.")
+
+        while True:
+            choice = input("Confirm callout? (y/n): ").strip().lower()
+
+            if choice == "y":
+                print("You called out the opponent!")
+                return "callout"
+            elif choice == "n":
+                print("Callout canceled.")
+                return "cancel"
+            else:
+                print("Invalid choice. Enter y or n.")
 
     def round_turn(self, turn, deck):
         print("It is your turn!")
@@ -71,7 +106,12 @@ class Player:
                 self.place_cards_prompt(deck)
                 return "place"
             elif choice == "2":
-                return self.callout()
+                result = self.callout()
+
+                if result == "cancel":
+                    return self.round_turn(turn, deck)
+
+                return result
 
     def lose(self):
         """Eliminate the player from the game."""
@@ -132,7 +172,7 @@ def punishment(player):
     Author: Caden Wells
     """
 
-    if len(player.choice_list) == 1:
+    if len(player.choice_list) == 1: 
         player.lose()
         return
 
