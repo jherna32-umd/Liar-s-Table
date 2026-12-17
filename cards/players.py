@@ -188,9 +188,8 @@ class Computer(Player):
         matching_cards = 0
 
         for card in player_cards:
-            if card.face_value == table_card.face_value:
-                matching_cards += 1
-            elif card.face_value == "Jack":
+            if (card.face_value == table_card.face_value
+                or card.face_value == "Jack"):
                 matching_cards += 1
 
         if turn_cards_count == 0:
@@ -201,11 +200,20 @@ class Computer(Player):
 
         callout_chance = risk * 10
 
+        if turn_cards_count >= 3:
+            callout_chance += 25
+        elif turn_cards_count == 2:
+            callout_chance += 15
+
         if matching_cards == 0:
             callout_chance += 20
+        elif matching_cards >= 3:
+            callout_chance -= 15
 
-        if len(choice_list) <= 2:
+        if len(choice_list) == 2:
             callout_chance -= 20
+
+        callout_chance = max(5, min(callout_chance, 95))
 
         decision = random.randint(1, 100)
 
@@ -213,38 +221,6 @@ class Computer(Player):
             return "callout"
 
         return "place"
-    
-    def callout(self):
-        print("The computer has called you out!")
-        time.sleep(0.5)
-        return "callout"
-
-    def round_turn(self, turn, deck):
-        """Executes the computer's turn by using its 
-        decision-making method to either place a card or call out the player."""
-
-        print("It is your opponent's turn!")
-        time.sleep(1.5)
-
-        if turn == 1:
-            deck.turn_cards = []
-            return self.place_cards(deck)
-        risk = 5  # Default risk level (1–10)
-
-        decision = self.decide_move(
-            self.player_cards,
-            deck.table_card,
-            risk,
-            self.choice_list,
-            deck.card_count
-        )
-
-        if decision == "callout":
-            return self.callout()
-
-        else:
-            deck.turn_cards = []
-            return self.place_cards(deck)
 
 
     def place_cards(self, deck):
