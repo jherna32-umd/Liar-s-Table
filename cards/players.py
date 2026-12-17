@@ -3,12 +3,42 @@ from card import Deck
 
 class Player:
     def __init__(self):
+        """ The Player class has the following attributes:
+
+        - player_cards - The player's hand of cards. It starts off as an empty list
+        but gets updated throughout the game.
+        - number_choice - The player's choice when choosing a number for
+        the punishment. It ranges from 1-4 at the start of the game but the options
+        can be removed from the player based on the numbers available in the
+        choice_list attribute.
+        - choice_list - The available numbers the player can choose from when
+        given a punishment. If this attribute and number_choice are the same,
+        the player loses. However, it they do not match, then the number
+        that was landed on gets removed the this list.
+        - eliminated - A boolean to indicate whether or not the player has
+        lost the game.
+        """
+
         self.player_cards = []
         self.number_choice = None
         self.choice_list = [1, 2, 3, 4]
         self.eliminated = False
         
     def place_cards_prompt(self, deck):
+        """ This method prompts the user for a variety of choices.
+
+        Args:
+        - deck: deck is a Deck object (card.py) object created from
+        the data.py file.
+
+        Return: None
+
+        Behavior: If it is the user's turn on the first turn of a round,
+        the game will ask the user to select a card to place down,
+        followed by another prompt to allow additional cards to be
+        placed.
+        """
+
         card_text = []
         for card in self.player_cards:
                 card_text.append(card.face_value)
@@ -86,6 +116,27 @@ class Player:
                 print("Invalid choice. Enter y or n.")
 
     def round_turn(self, turn, deck):
+        """ This method lets the user know that it is their turn
+        and allows them to place cards or call the computer out.
+
+        Args:
+        - turn: An integer that represents the turn a round is on.
+        If the turn is 1, the user is forced to place down a card.
+        For other turns, the user will be prompted to callout the
+        computer for lying or place cards. If the user decides to place
+        a card, the behavior described earlier will play out. However,
+        if the user calls the computer out, then the card_show and
+        card_check methods from the card.py file and the punishment
+        method here will be ran.
+        - deck: deck is a Deck object (card.py) object created from
+        the data.py file.
+
+        Returns:
+        - "place" - A string indicating that the user has placed down
+        a card.
+        - "callout"- A string indicating that the user has called out
+        the computer.
+        """
         print("It is your turn!")
         if turn == 1:
             deck.turn_cards = []
@@ -113,7 +164,12 @@ class Player:
                 return result
 
     def lose(self):
-        """Eliminate the player from the game."""
+        """Eliminate the player from the game.
+        
+        Behaviors:
+        - Switch the attribute eliminated from False to True.
+        - Print out that the player has been eliminated.
+        """
         self.eliminated = True
         print("You have been eliminated!")
 
