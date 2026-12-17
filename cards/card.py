@@ -18,21 +18,30 @@ class Deck:
         return len(self.turn_cards)
         
     def card_check(self, caller, player):
-            """
-            Checks whether the cards placed on the table are valid
-            and returns the player who should receive punishment/
-            
-            Author: Vihaan Choudhary
-            """
-            
-            for card in self.turn_cards:
-                if (
-                    card.face_value != self.table_card.face_value and 
-                    card.face_value != "Jack"
-                ):
-                    return player
-                
-            return caller
+        """
+        Checks whether the cards placed during the previous
+        turn match the current table card
+        
+        Jacks are wildcards and are always valid
+
+        Args:
+            caller: The player making the callout
+            player: The player being called out
+
+        Returns:
+            The player who should receive punishment
+
+        Author: Vihaan Choudhary
+        """
+
+        for card in self.turn_cards:
+            if (
+                card.face_value != self.table_card.face_value
+                and card.face_value != "Jack"
+            ):
+                return player
+
+        return caller
 
     def deal(self, player):
         """ This method adds cards to a Player's round_cards attribute, which
