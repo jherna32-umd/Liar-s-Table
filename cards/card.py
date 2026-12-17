@@ -9,6 +9,8 @@ class GameCard():
         strings rather than addresses.
         
         Author: Juan Hernandez-Diaz
+
+        Technique: 14
         """
         
         return self.face_value
