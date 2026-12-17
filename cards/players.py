@@ -175,6 +175,9 @@ class Player:
 
 class Computer(Player):
     def __init__(self):
+        """ Sets the same attributes from the Player class
+        to the Computer subclass."
+        """
         super().__init__()
     
     def decide_move(self, player_cards, table_card, risk, choice_list, turn_cards_count):
