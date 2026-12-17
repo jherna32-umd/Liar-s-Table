@@ -1,5 +1,6 @@
 import random
 from card import Deck
+import time
 
 class Player:
     def __init__(self):
@@ -108,6 +109,7 @@ class Player:
 
             if choice == "y":
                 print("You called out the opponent!")
+                time.sleep(1.5)
                 return "callout"
             elif choice == "n":
                 print("Callout canceled.")
@@ -211,11 +213,10 @@ class Computer(Player):
             return "callout"
 
         return "place"
-
-    # ALL OF THE BELOW IS WIP. THIS IS ALL DUMMY CODE FOR DEMONSTRATION.
-    def callout(self# , Player
-                ):
+    
+    def callout(self):
         print("The computer has called you out!")
+        time.sleep(0.5)
         return "callout"
 
     def round_turn(self, turn, deck):
@@ -223,6 +224,7 @@ class Computer(Player):
         decision-making method to either place a card or call out the player."""
 
         print("It is your opponent's turn!")
+        time.sleep(1.5)
 
         if turn == 1:
             deck.turn_cards = []
@@ -305,9 +307,11 @@ def punishment(player):
         player.lose()
     else:
         if isinstance(player, Computer):
-            print("The computer survived!")
+            print("The computer survived!\n")
+            time.sleep(1.5)
         else:
             print("You survived!\n")
+            time.sleep(1.5)
         player.choice_list.remove(wheel_result)
 
     player.number_choice = None
