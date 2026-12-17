@@ -89,6 +89,20 @@ def game_start_info(
     print(result)
 
 def round_turn(Player, table_card, card_hand, computer_card_amount):
+    """ This method prints out different pieces of information each round of the game.
+
+    Args
+    - Player: A Player class object (can also be Computer), used to indicate
+    whose turn it is.
+    - table_card: The card that should ideally be placed down on in the round.
+    - card_hand: A list of GameCard objects that show the user what cards they have.
+    - computer_card_amount: An integer that represents how many cards the computer
+    has left.
+
+    Behavior:
+    - Prints out the pieces of information to the user.
+    """
+
     player_turn = f"{Player}'s turn"
     table = f"Table card: {table_card}"
     hand = f"Your hand: {card_hand}"
