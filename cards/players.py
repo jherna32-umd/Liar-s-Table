@@ -29,12 +29,22 @@ class Player:
             print("Invalid choice.")
         
     def place_cards(self, card_select, deck):
-        for card in self.player_cards: 
-            if card_select == card.face_value: 
-                self.player_cards.remove(card)
-                turn_card = card
-                deck.turn_cards.append(turn_card)
-                return "place"
+        """
+        Removes a selected card from the player's hand
+        and places it on the table.
+
+        Technique: 8 - List comprehension.
+        """
+        matching_cards = [
+            card for card in self.player_cards
+            if card.face_value == card_select
+        ]
+
+        if matching_cards:
+            card = matching_cards[0]
+            self.player_cards.remove(card)
+            deck.turn_cards.append(card)
+            return "place"
     
     def callout(self):
         print("You called out the opponent!")
