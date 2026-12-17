@@ -5,6 +5,12 @@ class GameCard():
         self.face_value = card
 
     def __str__(self):
+        """ Returns a GameCard's face_value. Used to help print them out as
+        strings rather than addresses.
+        
+        Author: Juan Hernandez-Diaz
+        """
+        
         return self.face_value
     
 class Deck:

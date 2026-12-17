@@ -87,7 +87,6 @@ class Player:
 
     def round_turn(self, turn, deck):
         print("It is your turn!")
-        # WIP
         if turn == 1:
             deck.turn_cards = []
             self.place_cards_prompt(deck)

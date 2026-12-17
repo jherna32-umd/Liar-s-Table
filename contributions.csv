@@ -1,6 +1,7 @@
 student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
 B21-2,Darwin Garcia Diaz,cards/players.py,Player.place_cards,1,8,no,7940947ce2781412627214e2f5606ab4f13057f2;98df44832a2d5ab1e11d6c0a669b7a3961b49bd0,individual,Uses a list comprehension to select and place cards
 B21-2,Darwin Garcia Diaz,cards/players.py,Player.callout,2,,no,7940947ce2781412627214e2f5606ab4f13057f2,individual,Allows the player to call out the opponent
-
 B21-1,Vihaan Choudhary,cards/data.py,create_cards,1,4;12,no,da64d9fa83dce40d9ce3cac9b0417ad6a5e27b11,individual,Loads and validates JSON data using with statements and constructs card objects
 B21-1,Vihaan Choudhary,cards/card.py,Deck.card_check,2,,no,da64d9fa83dce40d9ce3cac9b0417ad6a5e27b11,individual,Detects bluffs and determines which player receives punishment
+B21-3,Juan Hernandez-Diaz,cards/card.py,deal,1,,no,a02e586cb6b168ed47bc35f72b1ba66a21386528,individual,"Previously called card_shuffle, this method adds card to a Player's players_cards attribute (their hand). The amount changes depending on what is randomly chosen each round."
+B21-3,Juan Hernandez-Diaz,cards/card.py,__str__,2,14,no,TBA,individual,"Returns a GameCard's face_value attribute, used in the game_start_info method to have strings show up in the ""hand"" list object rather than addresses."
