@@ -97,15 +97,6 @@ def round_turn(Player, table_card, card_hand, computer_card_amount):
     
     print(result)
     
-def round_callout():
-    pass
-
-def round_punishment():
-    pass
- 
-def game_end():
-    pass
-
 def main():
     """ This method creates the interface for the game.
     
