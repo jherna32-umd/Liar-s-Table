@@ -121,10 +121,9 @@ class Computer(Player):
     def __init__(self):
         super().__init__()
     
-    def decide_move(
-            self, player_cards, table_card, risk,
-            choice_list, turn_cards_count
-            ):
+    def decide_move(self, player_cards, table_card, risk, choice_list, turn_cards_count):
+        """Determines whether the computer should place a card or 
+        call out the player based on matching cards, level of risk, and remaining options."""
         matching_cards = 0
 
         for card in player_cards:
@@ -161,6 +160,9 @@ class Computer(Player):
         return "callout"
 
     def round_turn(self, turn, deck):
+        """Executes the computer's turn by using its 
+        decision-making method to either place a card or call out the player."""
+
         print("It is your opponent's turn!")
 
         if turn == 1:
@@ -237,7 +239,7 @@ def punishment(player):
 
     if isinstance(player, Computer):
         print(f"The computer chose {player.number_choice}.")
-        
+
     print("The wheel landed on:", wheel_result)
 
     if wheel_result == player.number_choice:
