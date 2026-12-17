@@ -142,7 +142,7 @@ def main():
             current_player = other
             other = middle
             turn += 1
-            print(result)
+            print("\n")
             if result == "callout":
                 deck.card_show()
                 result = deck.card_check(other, current_player)
