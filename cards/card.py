@@ -9,18 +9,39 @@ class GameCard():
         strings rather than addresses.
         
         Author: Juan Hernandez-Diaz
+
+        Technique: 14
         """
         
         return self.face_value
     
 class Deck:
     def __init__(self):
+        """ Initializing attributes for the Deck class.
+        - round_cards: An empty list that represents the cards that are
+        available in a round. The length of the list can either be 10 or 14.
+        - turn_cards: An empty list that gets updated every time a player
+        places down a card or multiple of them. It gets reset when
+        a different player decides to place down a card.
+        - table_card - A GameCard object that decides the type of card
+        that should ideally be placed down in a round. It can never
+        be a "Jack" card and by default, it is set to a "King".
+        """
+
         self.round_cards = []
         self.turn_cards = []
         self.table_card = GameCard("King")
 
     @property
     def card_count(self):
+        """ A decorator, card_count makes it so that the length of
+        turn_cards is returned. The decorator helps makes the
+        the actual list isn't affected.
+
+        Return:
+        - The length of the turn_cards attribute.
+        """
+
         return len(self.turn_cards)
         
     def card_check(self, caller, player):
@@ -79,6 +100,17 @@ class Deck:
         return player.player_cards
 
     def card_show(self):
+        """ This method shows the ammount of cards and what cards
+        were placed down by a player.
+
+        Returns:
+        - result: A dictionary that highlights what cards and
+        their amounts were placed down by a player.
+
+        Behavior
+        - The method prints result.
+        """
+
         cards = {"King": 0, "Queen": 0, "Ace": 0, "Jack": 0}
         for card in self.turn_cards:
             if card.face_value == "King":

@@ -3,12 +3,42 @@ from card import Deck
 
 class Player:
     def __init__(self):
+        """ The Player class has the following attributes:
+
+        - player_cards - The player's hand of cards. It starts off as an empty list
+        but gets updated throughout the game.
+        - number_choice - The player's choice when choosing a number for
+        the punishment. It ranges from 1-4 at the start of the game but the options
+        can be removed from the player based on the numbers available in the
+        choice_list attribute.
+        - choice_list - The available numbers the player can choose from when
+        given a punishment. If this attribute and number_choice are the same,
+        the player loses. However, it they do not match, then the number
+        that was landed on gets removed the this list.
+        - eliminated - A boolean to indicate whether or not the player has
+        lost the game.
+        """
+
         self.player_cards = []
         self.number_choice = None
         self.choice_list = [1, 2, 3, 4]
         self.eliminated = False
         
     def place_cards_prompt(self, deck):
+        """ This method prompts the user for a variety of choices.
+
+        Args:
+        - deck: deck is a Deck object (card.py) object created from
+        the data.py file.
+
+        Return: None
+
+        Behavior: If it is the user's turn on the first turn of a round,
+        the game will ask the user to select a card to place down,
+        followed by another prompt to allow additional cards to be
+        placed.
+        """
+
         card_text = []
         for card in self.player_cards:
                 card_text.append(card.face_value)
@@ -86,6 +116,27 @@ class Player:
                 print("Invalid choice. Enter y or n.")
 
     def round_turn(self, turn, deck):
+        """ This method lets the user know that it is their turn
+        and allows them to place cards or call the computer out.
+
+        Args:
+        - turn: An integer that represents the turn a round is on.
+        If the turn is 1, the user is forced to place down a card.
+        For other turns, the user will be prompted to callout the
+        computer for lying or place cards. If the user decides to place
+        a card, the behavior described earlier will play out. However,
+        if the user calls the computer out, then the card_show and
+        card_check methods from the card.py file and the punishment
+        method here will be ran.
+        - deck: deck is a Deck object (card.py) object created from
+        the data.py file.
+
+        Returns:
+        - "place" - A string indicating that the user has placed down
+        a card.
+        - "callout"- A string indicating that the user has called out
+        the computer.
+        """
         print("It is your turn!")
         if turn == 1:
             deck.turn_cards = []
@@ -113,19 +164,53 @@ class Player:
                 return result
 
     def lose(self):
-        """Eliminate the player from the game."""
+        """Eliminate the player from the game.
+        
+        Behaviors:
+        - Switch the attribute eliminated from False to True.
+        - Print out that the player has been eliminated.
+        """
         self.eliminated = True
         print("You have been eliminated!")
 
 class Computer(Player):
     def __init__(self):
+        """ Sets the same attributes from the Player class
+        to the Computer subclass."
+        """
         super().__init__()
     
-    def decide_move(
-            self , player_cards, table_card, risk,
-            choice_list, turn_cards_count
-                ):
-        pass
+    def decide_move(self, player_cards, table_card, risk, choice_list, turn_cards_count):
+        """Determines whether the computer should place a card or 
+        call out the player based on matching cards, level of risk, and remaining options."""
+        matching_cards = 0
+
+        for card in player_cards:
+            if card.face_value == table_card.face_value:
+                matching_cards += 1
+            elif card.face_value == "Jack":
+                matching_cards += 1
+
+        if turn_cards_count == 0:
+            return "place"
+
+        if len(choice_list) == 1:
+            return "place"
+
+        callout_chance = risk * 10
+
+        if matching_cards == 0:
+            callout_chance += 20
+
+        if len(choice_list) <= 2:
+            callout_chance -= 20
+
+        decision = random.randint(1, 100)
+
+        if decision <= callout_chance:
+            return "callout"
+
+        return "place"
 
     # ALL OF THE BELOW IS WIP. THIS IS ALL DUMMY CODE FOR DEMONSTRATION.
     def callout(self# , Player
@@ -134,17 +219,31 @@ class Computer(Player):
         return "callout"
 
     def round_turn(self, turn, deck):
-        value = random.randint(1, 2)
+        """Executes the computer's turn by using its 
+        decision-making method to either place a card or call out the player."""
+
         print("It is your opponent's turn!")
-        # WIP
+
         if turn == 1:
+            deck.turn_cards = []
             return self.place_cards(deck)
+        risk = 5  # Default risk level (1–10)
+
+        decision = self.decide_move(
+            self.player_cards,
+            deck.table_card,
+            risk,
+            self.choice_list,
+            deck.card_count
+        )
+
+        if decision == "callout":
+            return self.callout()
+
         else:
-            if value == 1:
-                deck.turn_cards = []
-                return self.place_cards(deck)
-            elif value == 2:
-                return self.callout()
+            deck.turn_cards = []
+            return self.place_cards(deck)
+
 
     def place_cards(self, deck):
         card_place = random.choice(self.player_cards)
@@ -181,17 +280,25 @@ def punishment(player):
         print("Your remaining numbers:", player.choice_list)
         print("WARNING: If the wheel lands on your chosen number, you lose!")
 
-        choice = int(input("Choose a number: "))
+        while True:
+            try:
+                choice = int(input("Choose a number: "))
 
-        while choice not in player.choice_list:
-            print("Invalid choice. Choose from:", player.choice_list)
-            choice = int(input("Choose a number: "))
+                if choice in player.choice_list:
+                    break
+
+                print("Invalid choice. Choose from:", player.choice_list)
+
+            except ValueError:
+                print("Please enter a valid number.")
 
         player.number_choice = choice
 
     wheel_result = random.choice(player.choice_list)
+
     if isinstance(player, Computer):
         print(f"The computer chose {player.number_choice}.")
+
     print("The wheel landed on:", wheel_result)
 
     if wheel_result == player.number_choice:
