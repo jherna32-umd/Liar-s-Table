@@ -83,4 +83,15 @@ Our project uses several techniques, including:
 - Juan: Deck management, card dealing, game interface, and round progression.
 - Caden: Punishment system and computer opponent algorithm.
 
-Additional contribution details can be found in contributions.csv.
+Additional contribution details can be found in [contributions.csv]. 
+
+## testing 
+Our project uses pytest to automatically test game rules and the computer's decision-making algorithm.
+To install pytest, run: python -m pip install pytest
+To run all automated tests, use the following command from the repository's root directory:
+python -m pytest
+The computer algorithm tests check:
+- Normal decision-making: verifies that the computer calls out when the random number is within its risk threshold.
+- First-turn decision-making: verifies that the computer places a card when no previous cards have been played.
+
+Both algorithm tests passed successfully. Randomness is controlled to ensure consistent test results.
