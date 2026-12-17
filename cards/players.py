@@ -219,17 +219,25 @@ def punishment(player):
         print("Your remaining numbers:", player.choice_list)
         print("WARNING: If the wheel lands on your chosen number, you lose!")
 
-        choice = int(input("Choose a number: "))
+        while True:
+            try:
+                choice = int(input("Choose a number: "))
 
-        while choice not in player.choice_list:
-            print("Invalid choice. Choose from:", player.choice_list)
-            choice = int(input("Choose a number: "))
+                if choice in player.choice_list:
+                    break
+
+                print("Invalid choice. Choose from:", player.choice_list)
+
+            except ValueError:
+                print("Please enter a valid number.")
 
         player.number_choice = choice
 
     wheel_result = random.choice(player.choice_list)
+
     if isinstance(player, Computer):
         print(f"The computer chose {player.number_choice}.")
+        
     print("The wheel landed on:", wheel_result)
 
     if wheel_result == player.number_choice:
