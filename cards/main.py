@@ -147,21 +147,58 @@ def main():
         game_start_info(deck.table_card, deck, deck.deal(user), player)
         deck.deal(computer)
         turn = 1
+
         while True:
             if current_player == user:
                 result = user.round_turn(turn, deck)
             else:
                 result = computer.round_turn(turn, deck)
+
+            print("\n")
+
+            if result == "callout":
+                deck.card_show()
+                punished_player = deck.card_check(current_player, other)
+                players.punishment(punished_player)
+                break
+
+            # Handle a player running out of cards
+            if len(current_player.player_cards) == 0:
+
+                if current_player == user:
+                    print("You have placed all your cards!")
+
+                    decision = computer.decide_move(
+                        computer.player_cards,
+                        deck.table_card,
+                        5,
+                        computer.choice_list,
+                        deck.card_count
+                    )
+
+                    if decision == "callout":
+                        computer.callout()
+                        deck.card_show()
+                        punished_player = deck.card_check(computer, user)
+                        players.punishment(punished_player)
+
+                else:
+                    print("The computer has placed all its cards!")
+                    print("You have one final opportunity to call it out.")
+
+                    if user.callout() == "callout":
+                        deck.card_show()
+                        punished_player = deck.card_check(user, computer)
+                        players.punishment(punished_player)
+
+                print("Round over!\n")
+                break
+
             middle = current_player
             current_player = other
             other = middle
             turn += 1
-            print("\n")
-            if result == "callout":
-                deck.card_show()
-                result = deck.card_check(other, current_player)
-                players.punishment(result)
-                break
+
         round_count += 1
 
 if __name__ == "__main__":
